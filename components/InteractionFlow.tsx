@@ -340,7 +340,7 @@ const LoveMeterStep = ({ onComplete }: { onComplete: () => void }) => {
 
 // --- Step 4: Typewriter ---
 const TypewriterStep = ({ onComplete }: { onComplete: () => void }) => {
-    const text = "Happy Birthday!!!!";
+    const text = "happy birthday sayanggg!! semoga sehat selalu, lancar rezekinya, dann semua rencana baikmu tahun ini dimudahkan, makasihhh yaaa udahhh selaluu adaaa dan bikin hari hari akuu jadi lebih seruuuu. loveee uuu sayangkuuuuu💕💕";
     const [displayedText, setDisplayedText] = useState("");
     const [isDeleting, setIsDeleting] = useState(false);
 

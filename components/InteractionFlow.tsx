@@ -369,12 +369,12 @@ const TypewriterStep = ({ onComplete }: { onComplete: () => void }) => {
             exit={{ opacity: 0, filter: 'blur(20px)' }}
             className="flex items-center justify-center p-8 relative z-10"
         >
-            <h1 className="text-5xl sm:text-8xl font-playfair text-white text-center leading-tight">
+            <h1 className="text-xl sm:text-3xl font-playfair text-white text-center leading-relaxed">
                 {displayedText}
                 <motion.span
                     animate={{ opacity: [0, 1, 0] }}
                     transition={{ repeat: Infinity, duration: 0.8 }}
-                    className="inline-block w-2 sm:w-4 h-12 sm:h-20 bg-red-500 ml-2 align-middle"
+                    className="inline-block w-2 sm:w-4 h-6 sm:h-9 bg-red-500 ml-2 align-middle"
                 />
             </h1>
         </motion.div>

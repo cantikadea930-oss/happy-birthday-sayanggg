@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRef, useState } from "react";
@@ -19,52 +18,76 @@ const userImages = [
 
 export default function Home() {
   const [showGallery, setShowGallery] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
-  const unlockedRef = useRef(false);
+  const startedRef = useRef(false);
 
-  const unlockAudio = () => {
+  const startMuted = () => {
     const audio = audioRef.current;
-    if (!audio || unlockedRef.current || showGallery) return;
-    unlockedRef.current = true;
+    if (!audio || startedRef.current) return;
+    startedRef.current = true;
     audio.muted = true;
-    audio.play().then(() => {
-      audio.pause();
-      audio.currentTime = 0;
-      audio.muted = false;
-    }).catch(() => {
-      audio.muted = false;
-      unlockedRef.current = false;
+    audio.play().catch(() => {
+      startedRef.current = false;
     });
   };
 
   const handleComplete = () => {
     const audio = audioRef.current;
     if (audio) {
+      audio.currentTime = 0;
       audio.muted = false;
       audio.play().catch(() => {});
     }
     setShowGallery(true);
   };
 
+  const toggleMusic = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.muted = false;
+    if (audio.paused) {
+      audio.play().catch(() => {});
+    } else {
+      audio.pause();
+    }
+  };
+
   return (
     <main
       className="w-screen h-screen bg-[#000010]"
-      onPointerDown={unlockAudio}
+      onPointerDown={startMuted}
     >
-      <audio ref={audioRef} src="/pretty.mp3" loop preload="auto" className="hidden" />
+      <audio
+        ref={audioRef}
+        src="/pretty.mp3"
+        loop
+        preload="auto"
+        className="hidden"
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+      />
       {!showGallery ? (
         <InteractionFlow onComplete={handleComplete} />
       ) : (
-        <DomeGallery
-          images={userImages}
-          fit={0.8}
-          minRadius={600}
-          maxVerticalRotationDeg={0}
-          segments={34}
-          dragDampening={2}
-          grayscale={false}
-          autoRotationSpeed={0.1}
-        />
+        <>
+          <DomeGallery
+            images={userImages}
+            fit={0.8}
+            minRadius={600}
+            maxVerticalRotationDeg={0}
+            segments={34}
+            dragDampening={2}
+            grayscale={false}
+            autoRotationSpeed={0.1}
+          />
+          <button
+            onClick={toggleMusic}
+            className="fixed bottom-5 right-5 z-50 w-11 h-11 rounded-full bg-white/15 text-white backdrop-blur-md border border-white/25 text-lg"
+          >
+            {isPlaying ? "♪" : "▶"}
+          </button>
+        </>
       )}
     </main>
   );

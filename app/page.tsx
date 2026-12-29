@@ -68,7 +68,7 @@ export default function Home() {
         onPause={() => setIsPlaying(false)}
       />
       {!showGallery ? (
-        <InteractionFlow onComplete={handleComplete} />
+        <InteractionFlow onFlowComplete={handleComplete} />
       ) : (
         <>
           <DomeGallery
